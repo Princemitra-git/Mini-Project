@@ -48,7 +48,9 @@ a {
   border-right: 1px solid #eceef2;
   padding: 26px 17px 16px;
   display: flex;
-  flex-direction: column
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain
 }
 
 .brand {
@@ -299,6 +301,90 @@ a {
 
 .notification {
   position: relative
+}
+
+.notification-wrap {
+  position: relative
+}
+
+.theme-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px
+}
+
+.theme-toggle:hover,
+.notification:hover {
+  background: #f3f2fa
+}
+
+.notification-panel {
+  position: absolute;
+  z-index: 20;
+  right: -12px;
+  top: 35px;
+  width: 290px;
+  background: #fff;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+  box-shadow: 0 12px 35px #20233320;
+  color: #343943;
+}
+
+.notification-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-bottom: 1px solid #eff0f3;
+  font-size: 12px
+}
+
+.notification-heading button {
+  border: 0;
+  background: transparent;
+  color: #858a95;
+  display: grid;
+  place-items: center
+}
+
+.notification-item {
+  display: flex;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #f1f1f4
+}
+
+.notification-item:last-child {
+  border: 0
+}
+
+.notification-item>div {
+  display: grid;
+  gap: 4px
+}
+
+.notification-item b {
+  font-size: 10px;
+  font-weight: 600
+}
+
+.notification-item small {
+  color: #858a95;
+  font-size: 9px
+}
+
+.notification-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: #6c61dc
+}
+
+.notification-dot.muted {
+  background: #b9bdc7
 }
 
 .notification i {
@@ -1330,6 +1416,170 @@ td {
   .footer>span:nth-child(2) {
     display: none
   }
+}
+
+html[data-theme="dark"] body {
+  background: #15171d;
+  color: #e6e8ed
+}
+
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .workspace-panel,
+html[data-theme="dark"] .metric-card,
+html[data-theme="dark"] .directory-card,
+html[data-theme="dark"] .notification-panel,
+html[data-theme="dark"] .profile-modal,
+html[data-theme="dark"] .quick-links button,
+html[data-theme="dark"] .team-card,
+html[data-theme="dark"] .faq-item {
+  background: #20232b;
+  color: #e6e8ed;
+  border-color: #343842
+}
+
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .main {
+  color: #e6e8ed
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] .breadcrumbs b,
+html[data-theme="dark"] .person-cell b,
+html[data-theme="dark"] .workspace-label b,
+html[data-theme="dark"] .notification-heading b,
+html[data-theme="dark"] .notification-item b,
+html[data-theme="dark"] .setting-row b,
+html[data-theme="dark"] .event-copy b,
+html[data-theme="dark"] .team-card h2,
+html[data-theme="dark"] .quick-links b {
+  color: #eef0f5
+}
+
+html[data-theme="dark"] .nav-item.active,
+html[data-theme="dark"] .team-item.team-active {
+  background: #302d48;
+  color: #c5bfff
+}
+
+html[data-theme="dark"] .nav-count,
+html[data-theme="dark"] .pagination-controls button,
+html[data-theme="dark"] .button-light {
+  background: #292c35;
+  color: #d9dbe2;
+  border-color: #3b3e49
+}
+
+html[data-theme="dark"] .workspace-switch,
+html[data-theme="dark"] .workspace-panel-heading,
+html[data-theme="dark"] .pagination,
+html[data-theme="dark"] .event-row,
+html[data-theme="dark"] .project-row,
+html[data-theme="dark"] .setting-row,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] tbody tr {
+  border-color: #343842
+}
+
+html[data-theme="dark"] .notification-item,
+html[data-theme="dark"] .notification-heading {
+  border-color: #343842
+}
+
+html[data-theme="dark"] .team-summary>div {
+  border-color: #343842
+}
+
+html[data-theme="dark"] tbody tr:hover {
+  background: #292c35
+}
+
+html[data-theme="dark"] .notification-heading button,
+html[data-theme="dark"] .icon-button {
+  color: #c2c5ce
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  scrollbar-color: #555966 #20232b
+}
+
+html[data-theme="dark"] .page-heading h1,
+html[data-theme="dark"] .metric-bottom strong,
+html[data-theme="dark"] .directory-title h2,
+html[data-theme="dark"] .profile-main h2,
+html[data-theme="dark"] .coming-soon h2 {
+  color: #f1f2f6
+}
+
+html[data-theme="dark"] .metric-top,
+html[data-theme="dark"] .metric-note,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .directory-title p,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .role-name,
+html[data-theme="dark"] .location,
+html[data-theme="dark"] .team-item,
+html[data-theme="dark"] .nav-item {
+  color: #b2b7c3
+}
+
+html[data-theme="dark"] thead {
+  background: #292c35
+}
+
+html[data-theme="dark"] th {
+  color: #aeb3bf;
+  border-color: #3a3e48
+}
+
+html[data-theme="dark"] tbody tr {
+  background: #20232b
+}
+
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .filter-button,
+html[data-theme="dark"] .setting-row input:not([type=checkbox]) {
+  background: #272a33;
+  border-color: #424651;
+  color: #e2e4ea
+}
+
+html[data-theme="dark"] .search-box input {
+  color: #e2e4ea
+}
+
+html[data-theme="dark"] .search-box input::placeholder {
+  color: #959ba8
+}
+
+html[data-theme="dark"] .search-box kbd {
+  background: #343741;
+  border-color: #484c57;
+  color: #c1c5ce
+}
+
+html[data-theme="dark"] .dropdown,
+html[data-theme="dark"] .dropdown button {
+  background: #272a33;
+  border-color: #424651;
+  color: #d7dae2
+}
+
+html[data-theme="dark"] .dropdown button:hover {
+  background: #34314a;
+  color: #d0cbff
+}
+
+html[data-theme="dark"] .empty-state>b,
+html[data-theme="dark"] .person-cell b,
+html[data-theme="dark"] .pagination b {
+  color: #e6e8ed
+}
+
+html[data-theme="dark"] .status {
+  filter: brightness(.82) saturate(.9)
 }
 
 @media(max-width:470px) {

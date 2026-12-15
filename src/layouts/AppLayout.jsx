@@ -22,6 +22,8 @@ import {
   FiSearch,
   FiSettings,
   FiSliders,
+  FiMoon,
+  FiSun,
   FiUsers,
   FiX,
 } from "react-icons/fi";
@@ -415,8 +417,16 @@ function AppLayout({ activePage }) {
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(null);
   const [menu, setMenu] = useState("");
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("northstar-theme") || "light",
+  );
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [apiState, setApiState] = useState("loading");
   const pageSize = 8;
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("northstar-theme", theme);
+  }, [theme]);
   useEffect(() => {
     const filters = { query, department, status };
     try {
@@ -670,12 +680,56 @@ function AppLayout({ activePage }) {
               <FiCommand /> K
             </span>
             <button
-              className="icon-button notification"
-              aria-label="Notifications"
+              className="icon-button theme-toggle"
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
             >
-              <FiBell />
-              <i />
+              {theme === "light" ? <FiMoon /> : <FiSun />}
             </button>
+            <div className="notification-wrap">
+              <button
+                className="icon-button notification"
+                aria-label="Notifications"
+                aria-expanded={notificationsOpen}
+                onClick={() => setNotificationsOpen((open) => !open)}
+              >
+                <FiBell />
+                <i />
+              </button>
+              {notificationsOpen && (
+                <section
+                  className="notification-panel"
+                  aria-label="Notifications"
+                >
+                  <div className="notification-heading">
+                    <b>Notifications</b>
+                    <button
+                      onClick={() => setNotificationsOpen(false)}
+                      aria-label="Close notifications"
+                    >
+                      <FiX />
+                    </button>
+                  </div>
+                  <div className="notification-item">
+                    <span className="notification-dot" />
+                    <div>
+                      <b>Welcome to Northstar</b>
+                      <small>Your workspace is ready to go.</small>
+                      <small>Just now</small>
+                    </div>
+                  </div>
+                  <div className="notification-item">
+                    <span className="notification-dot muted" />
+                    <div>
+                      <b>Team activity</b>
+                      <small>Your team directory has been updated.</small>
+                      <small>Today</small>
+                    </div>
+                  </div>
+                </section>
+              )}
+            </div>
             <span className="top-divider" />
             <img
               className="top-avatar"
